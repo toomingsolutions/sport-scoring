@@ -170,6 +170,12 @@ Each accepted point pushes the state before it on a stack; `undo` pops it and re
 `server`, `tiebreak` and a reopened `matchWinner`. Rejected points push nothing. The stack is bounded (500 entries).
 Replaying the first `n - k` points from `init` gives the same state as undoing `k` points (`apply` is deterministic).
 
+### 3.6 Ending a set early
+
+`endSet(state)` is for people who stop a set before its points are reached: 18-12 because the court is needed. The side ahead wins the
+set and everything goes on as after a finished one. Points of an unfinished tennis or padel game are dropped. The state carries
+`endedEarly: true` from then on. Rejected with `match_over`, or `set_tied` when nobody is ahead. `undo` takes it back.
+
 ## 4. A legal score
 
 `validate(match)` returns `null`, or a short reason code. It cannot prove that a score was reached by legal play, only that it is
@@ -190,6 +196,7 @@ Rules when `ruleSet` is set:
    win-by/cap rule for rally sports):
    - illegal anywhere -> `set_illegal` (`8-6`, `7-4`, `22-19`, `31-29`);
    - a pair before the last, or the last when `matchWinner` is set, must be `complete`;
+   - with `endedEarly: true` a finished pair may also be `live`, as long as it is not a tie;
    - the last pair, with no `matchWinner`, must be `live` (a complete last pair means the client forgot
      to roll the set).
 7. `matchWinner` agrees with the sets: it is `null` while both sides are below `ceil(bestOf / 2)`, and
@@ -218,6 +225,7 @@ is checked before the first step. Steps:
 - `{ "op": "point", "for": "home"|"away", "expect": {...} }`
 - `{ "op": "seq", "seq": "hhaah", "expect": {...} }`: points in order (`h` home, `a` away), each must be
   accepted; `expect` is checked after the last.
+- `{ "op": "end_set", "expect": {...} }`: section 3.6.
 - `{ "op": "undo", "times"?: n, "expect": {...} }`: `n` undos (default 1); a `rejected` in the expect
   refers to the last one.
 

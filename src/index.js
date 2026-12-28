@@ -197,6 +197,27 @@ function apply(state, side) {
   return { state: st, rejected: null };
 }
 
+/**
+ * Ends the live set at the score it has, for people who stop a set before its points are reached. The side ahead wins it.
+ * Points of an unfinished tennis game are dropped. From then on the state carries `endedEarly: true`.
+ */
+function endSet(state) {
+  if (state.matchWinner) return { state, rejected: 'match_over' };
+  const [h, a] = state.sets[state.sets.length - 1];
+  if (h === a) return { state, rejected: 'set_tied' };
+  const st = clone(state);
+  st.endedEarly = true;
+  st.tiebreak = false;
+  if (isGames(st)) st.points = [0, 0];
+  const side = h > a ? 'home' : 'away';
+  finishSet(st, side);
+  if (!st.matchWinner && st.firstServer) {
+    st.firstServer = other(st.firstServer);
+    st.server = st.firstServer;
+  }
+  return { state: st, rejected: null };
+}
+
 /** Session = state + undo stack. Undo restores the snapshot taken before the last accepted point. */
 class Session {
   constructor(state, maxHistory = 500) {
@@ -207,6 +228,15 @@ class Session {
 
   point(side) {
     const r = apply(this.state, side);
+    if (r.rejected) return r;
+    this.history.push(this.state);
+    if (this.history.length > this.maxHistory) this.history.shift();
+    this.state = r.state;
+    return r;
+  }
+
+  endSet() {
+    const r = endSet(this.state);
     if (r.rejected) return r;
     this.history.push(this.state);
     if (this.history.length > this.maxHistory) this.history.shift();
@@ -331,7 +361,7 @@ function validate(match) {
     }
     if (cls === 'illegal') return 'set_illegal';
     const finished = !last || matchWinner !== null;
-    if (finished && cls !== 'complete') return 'set_not_finished';
+    if (finished && cls !== 'complete' && !(match.endedEarly === true && pair[0] !== pair[1])) return 'set_not_finished';
     if (!finished && cls === 'complete') return 'set_finished_not_rolled';
     if (finished) won[pair[0] > pair[1] ? 0 : 1] += 1;
     if (last) {
@@ -378,4 +408,4 @@ function gamePointsIllegal(points, rules) {
   return w >= 4 && w - l >= 2;
 }
 
-export { RULE_SETS, PRESETS, init, apply, display, setsWon, Session, validate, resolveRules };
+export { RULE_SETS, PRESETS, init, apply, endSet, display, setsWon, Session, validate, resolveRules };
