@@ -8,13 +8,14 @@ The state of a match, as an engine keeps it and as programs exchange it.
 
 | Field | Type | Meaning |
 |---|---|---|
-| `ruleSet` | `'tennis' \| 'padel' \| 'table_tennis' \| 'badminton' \| 'squash'` | Selects the state machine.  |
+| `ruleSet` | `'tennis' \| 'padel' \| 'table_tennis' \| 'badminton' \| 'squash' \| 'volleyball' \| 'beach_volleyball'` | Selects the state machine.  |
 | `rules` | object | Rule configuration, see below. Absent means the preset defaults of the `ruleSet`. |
-| `sets` | `[[int, int], ...]` | Games per set (tennis, padel) or rally points per game (table tennis, badminton, squash). The last pair is the live set. |
-| `points` | `[int, int]` | Raw point counts in the live game (tennis, padel) or the live rally game (the three rally sports, where it always equals the last `sets` pair). |
+| `sets` | `[[int, int], ...]` | Games per set (tennis, padel) or rally points per game (all others). The last pair is the live set. |
+| `points` | `[int, int]` | Raw point counts in the live game (tennis, padel) or the live rally game (the rally sports, where it always equals the last `sets` pair). |
 | `server` | `'home' \| 'away' \| null` | Who serves the next point. `null` means serve is not tracked. |
 | `tiebreak` | boolean | The live set is in a tiebreak or super tiebreak. Default `false`. |
 | `matchWinner` | `'home' \| 'away' \| null` | Set once the match is decided. Default `null`. |
+| `firstServer` | `'home' \| 'away' \| null` | Volleyball only: who served first in the live set. |
 
 Derived, never stored: `setsWon` and the display strings (section 3.4). `home` is index 0 and `away` is
 index 1 in every pair.
@@ -29,14 +30,17 @@ Tennis and padel:
 | `deuce` | `'advantage'`, `'golden_point'` | `'advantage'` | `'golden_point'` |
 | `finalSet` | `'tiebreak'`, `'advantage'`, `'super_tiebreak'` | `'tiebreak'` | `'tiebreak'` |
 
-Table tennis, badminton and squash:
+Rally sports:
 
-| Key | Values | Table tennis | Badminton | Squash |
-|---|---|---|---|---|
-| `bestOf` | `1`, `3`, `5` | `5` | `3` | `5` |
-| `pointsToWin` | int 5..30 | `11` | `21` | `11` |
-| `winBy` | `1`, `2` | `2` | `2` | `2` |
-| `cap` | `null` or int > `pointsToWin`, <= 99 | `null` | `30` | `null` |
+| Key | Values | Table tennis | Badminton | Squash | Volleyball | Beach volleyball |
+|---|---|---|---|---|---|---|
+| `bestOf` | `1`, `3`, `5` | `5` | `3` | `5` | `5` | `3` |
+| `pointsToWin` | int 5..30 | `11` | `21` | `11` | `25` | `21` |
+| `winBy` | `1`, `2` | `2` | `2` | `2` | `2` | `2` |
+| `cap` | `null` or int > `pointsToWin`, <= 99 | `null` | `30` | `null` | `null` | `null` |
+| `finalSetPoints` | absent, `null` or int 5..30 | absent | absent | absent | `15` | `15` |
+
+`finalSetPoints` replaces `pointsToWin` in the deciding set.
 
 Fixed constants, not configurable: 6 games per set, tiebreak at 6-6 to 7 win by 2, super tiebreak to 10
 win by 2. Keys of the other family are rejected (a tennis `rules` object carries no `pointsToWin`).
@@ -115,7 +119,7 @@ Finishing a set: if the scorer now has `ceil(bestOf / 2)` sets, `matchWinner = s
 appended. Otherwise append `[0,0]`, reset `points`, set `tiebreak = true` only if the new set is a
 super-tiebreak decider.
 
-### 3.2 Table tennis, badminton, squash (rally scoring)
+### 3.2 Rally scoring: table tennis, badminton, squash, volleyball
 
 Every point is a rally point: `sets[last][side] += 1` and `points = sets[last]`. The game is won when
 `p >= pointsToWin` and `p - q >= winBy`, or when `cap != null` and `p >= cap`. Finishing a game follows
@@ -125,6 +129,8 @@ the same rule as finishing a tennis set.
   (`30-29`). `30-28` is reachable through `29-28` and ends the game by the two-point rule.
 - Table tennis: 11, win by 2, no cap, best of 5.
 - Squash (point-a-rally, PAR): 11, win by 2, no cap, best of 5.
+- Volleyball: 25, win by 2, no cap, best of 5; the fifth set to 15.
+- Beach volleyball: 21, win by 2, no cap, best of 3; the third set to 15.
 
 ### 3.3 Serve rotation (optional)
 
@@ -142,6 +148,9 @@ it. Display of serve is a client decision; the engine only keeps the value.
   opposite of this game's first server.
 - Badminton and squash: the rally winner serves the next rally, and also the first rally of the next
   game. `server = side` after every point.
+- Volleyball and beach volleyball: the rally winner serves next. A new set is served first by the side that did not serve first in the
+  one before (`firstServer`). Before the deciding set there is a toss: the engine goes on alternating, and a program that knows the
+  toss sets `server` and `firstServer` before its first point. Which player serves is not kept.
 
 ### 3.4 Display mapping
 
@@ -173,7 +182,7 @@ a legal score: a scorer must be able to correct a wrong one by jumping to any le
 
 Rules when `ruleSet` is set:
 
-3. `ruleSet` is one of the five values and `sportType` is `'sets'`.
+3. `ruleSet` is one of the values of section 1 and `sportType` is `'sets'`.
 4. `rules` passes the key and value checks of section 1.1; unknown keys are rejected.
 5. `sets.length <= rules.bestOf`.
 6. Walk `sets` in order tracking sets won. Each pair is classified `live`, `complete` or `illegal` for its
@@ -223,7 +232,7 @@ valid or invalid; matching the code is optional).
 The fixture covers: deuce and advantage swings, golden point (padel), game/set/match ends, 6-4 / 7-5 /
 7-6 sets, tiebreaks including win by two and rotation of serve, all three `finalSet` modes, `bestOf` 1/3/5,
 super tiebreak, undo across game, set, tiebreak and match boundaries, `match_over` and
-`nothing_to_undo` rejections, rally win-by-2 for each of table tennis, badminton and squash, the badminton
+`nothing_to_undo` rejections, rally win-by-2 for each rally sport, the shorter deciding set of volleyball, the badminton
 cap (`30-29`, `29-30`, `30-28`), serve tracking for every sport, and rule overrides.
 
 **Changing the vectors:** a new one needs expectations worked out by hand from the sport's own rules, not output copied from an

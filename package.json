@@ -1,7 +1,7 @@
 {
   "name": "sport-scoring",
-  "version": "1.0.0",
-  "description": "Point-by-point scoring rules for tennis, padel, table tennis, badminton and squash, with test vectors for engines in any language",
+  "version": "1.1.0",
+  "description": "Point-by-point scoring rules for sports, with test vectors for engines in any language",
   "license": "MIT",
   "type": "module",
   "main": "src/index.js",
