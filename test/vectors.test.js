@@ -24,6 +24,7 @@ for (const v of vectors) {
       let rejected = null;
       if (step.op === "point") rejected = s.point(step.for).rejected;
       else if (step.op === "seq") for (const c of step.seq) assert.equal(s.point(side(c)).rejected, null);
+      else if (step.op === "end_set") rejected = s.endSet().rejected;
       else if (step.op === "undo") for (let i = 0; i < (step.times ?? 1); i++) rejected = s.undo().rejected;
       else assert.fail(`unknown op ${step.op}`);
       check(view(s.state, rejected), step.expect, `step ${n}`);

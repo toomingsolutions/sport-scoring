@@ -16,7 +16,7 @@ engine in any language can be checked against**.
 **The aim is every sport people play for points.** We began with the ones whose scoring is hardest to keep in your head. Next:
 [basketball, football, floorball, handball and ice hockey](https://github.com/toomingsolutions/sport-scoring/issues/2).
 
-Also: super tiebreak or advantage in the deciding set, who serves, undo, and a check whether a typed-in score is a legal one.
+Also: ending a set early (`endSet`), super tiebreak or advantage in the deciding set, who serves, undo, and a check whether a typed-in score is a legal one.
 
 ```js
 import { init, Session, display, setsWon } from "sport-scoring";

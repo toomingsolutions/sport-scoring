@@ -21,16 +21,20 @@ export interface State {
   matchWinner: Side | null;
   /** Volleyball only: who served first in the live set. */
   firstServer?: Side | null;
+  /** Some set was ended by hand before its points were reached. */
+  endedEarly?: true;
 }
 export interface Result {
   state: State;
-  rejected: null | "match_over" | "bad_side" | "nothing_to_undo";
+  rejected: null | "match_over" | "bad_side" | "nothing_to_undo" | "set_tied";
 }
 export const RULE_SETS: RuleSet[];
 export const PRESETS: Record<RuleSet, Rules>;
 export function resolveRules(ruleSet: RuleSet, overrides?: Rules): Rules;
 export function init(ruleSet: RuleSet, overrides?: Rules, initialServer?: Side | null): State;
 export function apply(state: State, side: Side): Result;
+/** Ends the live set at its present score; the side ahead wins it. */
+export function endSet(state: State): Result;
 export function display(state: State): [string, string];
 export function setsWon(state: State): Pair;
 export function validate(match: object): string | null;
@@ -38,5 +42,6 @@ export class Session {
   constructor(state: State, maxHistory?: number);
   state: State;
   point(side: Side): Result;
+  endSet(): Result;
   undo(): Result;
 }
