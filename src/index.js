@@ -408,4 +408,5 @@ function gamePointsIllegal(points, rules) {
   return w >= 4 && w - l >= 2;
 }
 
+export * from "./periods.js";
 export { RULE_SETS, PRESETS, init, apply, endSet, display, setsWon, Session, validate, resolveRules };

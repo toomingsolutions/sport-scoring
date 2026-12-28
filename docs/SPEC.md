@@ -245,3 +245,25 @@ cap (`30-29`, `29-30`, `30-28`), serve tracking for every sport, and rule overri
 
 **Changing the vectors:** a new one needs expectations worked out by hand from the sport's own rules, not output copied from an
 engine. When an engine disagrees with a vector, find out which of them is right before changing either.
+
+## 6. Sports played in periods
+
+Basketball, football, futsal, floorball, handball and ice hockey. State: `{ sport, rules, periods, over }`. `periods` holds one pair for
+each period begun, with the points of that period alone; the last one is live. The score is their sum, `total(state)`.
+
+| `rules` | Meaning | Basketball | Ice hockey | Floorball | Football | Handball | Futsal |
+|---|---|---|---|---|---|---|---|
+| `periods` | 1..10 | 4 | 3 | 3 | 2 | 2 | 2 |
+| `minutes` | how long one lasts, 1..90; told, not kept | 10 | 20 | 20 | 45 | 30 | 20 |
+| `values` | what one score may be worth | 1, 2, 3 | 1 | 1 | 1 | 1 | 1 |
+| `overtime` | play on when level after the last period | yes | yes | no | no | no | no |
+| `overtimeMinutes` | as `minutes`, for overtime | 5 | 5 | 10 | 15 | 5 | 5 |
+
+- `score(state, side, value = 1)` adds to the live period. Rejected: `match_over`, `bad_side`, `bad_value`.
+- `endPeriod(state)` begins the next period. After the last one the match is over, unless it is level and `overtime` is on: then another
+  overtime begins, at most ten. Rejected: `match_over`.
+- `period(state)` tells which one is live: `{ n, overtime }`, counted from 1 again in overtime.
+- `validatePeriods(state)`: `null`, or why these rules cannot reach that state.
+
+Not here: the clock, sudden death, penalty shoot-outs, fouls. Vectors: [`vectors/period-vectors.json`](../vectors/period-vectors.json), steps
+`{ "op": "score", "for", "value", "expect" }` and `{ "op": "end_period", "expect" }`; `expect` may name `periods`, `total`, `period`, `over`, `rejected`.
