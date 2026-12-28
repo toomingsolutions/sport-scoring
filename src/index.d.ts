@@ -1,5 +1,5 @@
 export type Side = "home" | "away";
-export type RuleSet = "tennis" | "padel" | "table_tennis" | "badminton" | "squash";
+export type RuleSet = "tennis" | "padel" | "table_tennis" | "badminton" | "squash" | "volleyball" | "beach_volleyball";
 export type Pair = [number, number];
 export interface Rules {
   bestOf?: 1 | 3 | 5;
@@ -8,6 +8,8 @@ export interface Rules {
   pointsToWin?: number;
   winBy?: 1 | 2;
   cap?: number | null;
+  /** Points of the deciding set, when it is shorter. */
+  finalSetPoints?: number | null;
 }
 export interface State {
   ruleSet: RuleSet;
@@ -17,6 +19,8 @@ export interface State {
   server: Side | null;
   tiebreak: boolean;
   matchWinner: Side | null;
+  /** Volleyball only: who served first in the live set. */
+  firstServer?: Side | null;
 }
 export interface Result {
   state: State;

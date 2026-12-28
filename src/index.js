@@ -1,12 +1,13 @@
 /**
- * Point-by-point scoring for tennis, padel, table tennis, badminton and squash, as pure functions.
+ * Point-by-point scoring of sports, as pure functions: tennis, padel, table tennis, badminton, squash, volleyball, beach volleyball.
  * The rules are written down in docs/SPEC.md; vectors/scoring-vectors.json pins them, for this engine and for
  * any other one in any language.
  *
- * State: { ruleSet, rules, sets, points, server, tiebreak, matchWinner }
+ * State: { ruleSet, rules, sets, points, server, tiebreak, matchWinner }, and firstServer in volleyball
  */
 
-const RULE_SETS = ['tennis', 'padel', 'table_tennis', 'badminton', 'squash'];
+const RULE_SETS = ['tennis', 'padel', 'table_tennis', 'badminton', 'squash', 'volleyball', 'beach_volleyball'];
+const VOLLEYBALL = ['volleyball', 'beach_volleyball'];
 const GAMES = ['tennis', 'padel'];
 const GAMES_PER_SET = 6;
 const TIEBREAK_TO = 7;
@@ -18,6 +19,8 @@ const PRESETS = {
   table_tennis: { bestOf: 5, pointsToWin: 11, winBy: 2, cap: null },
   badminton: { bestOf: 3, pointsToWin: 21, winBy: 2, cap: 30 },
   squash: { bestOf: 5, pointsToWin: 11, winBy: 2, cap: null },
+  volleyball: { bestOf: 5, pointsToWin: 25, winBy: 2, cap: null, finalSetPoints: 15 },
+  beach_volleyball: { bestOf: 3, pointsToWin: 21, winBy: 2, cap: null, finalSetPoints: 15 },
 };
 
 const other = (s) => (s === 'home' ? 'away' : 'home');
@@ -62,8 +65,12 @@ function init(ruleSet, overrides, initialServer) {
     matchWinner: null,
   };
   if (isSuper(st)) st.tiebreak = true;
+  if (VOLLEYBALL.includes(ruleSet)) st.firstServer = st.server;
   return st;
 }
+
+/** Points that win a rally set: the deciding one may be shorter (volleyball). */
+const rallyTarget = (rules, decider) => (decider && rules.finalSetPoints != null ? rules.finalSetPoints : rules.pointsToWin);
 
 // ---- display ---------------------------------------------------------------------------------
 
@@ -154,7 +161,8 @@ function applyGames(st, side) {
 function applyRally(st, side) {
   const i = idx(side);
   const set = st.sets[st.sets.length - 1];
-  const { pointsToWin: T, winBy, cap } = st.rules;
+  const { winBy, cap } = st.rules;
+  const T = rallyTarget(st.rules, isDecider(st));
   const tracked = st.server !== null;
   const nBefore = set[0] + set[1];
   set[i] += 1;
@@ -169,9 +177,14 @@ function applyRally(st, side) {
       st.server = won ? other(first) : serverFrom(first, ttFlips(nBefore + 1, T));
     }
   } else if (tracked) {
-    st.server = side; // badminton / squash: the rally winner serves, also first in the next game
+    st.server = side; // the rally winner serves; in badminton and squash also first in the next game
   }
   if (won) finishSet(st, side);
+  if (won && !st.matchWinner && st.firstServer) {
+    // Volleyball: the side that did not serve first in the last set does so in the next one.
+    st.firstServer = other(st.firstServer);
+    st.server = st.firstServer;
+  }
 }
 
 /** Returns { state, rejected } — state is a new object, the input is never mutated. */
@@ -234,8 +247,9 @@ function classifyGamesSet([x, y], kind) {
   return 'illegal';
 }
 
-function classifyRallySet([x, y], rules) {
-  const { pointsToWin: T, winBy, cap } = rules;
+function classifyRallySet([x, y], rules, decider) {
+  const { winBy, cap } = rules;
+  const T = rallyTarget(rules, decider);
   const w = Math.max(x, y);
   const l = Math.min(x, y);
   if (cap !== null && w > cap) return 'illegal';
@@ -248,7 +262,7 @@ function classifyRallySet([x, y], rules) {
 function validateRules(ruleSet, rules) {
   if (rules === undefined) return null;
   if (!rules || typeof rules !== 'object' || Array.isArray(rules)) return 'rules_not_object';
-  const allowed = GAMES.includes(ruleSet) ? ['bestOf', 'deuce', 'finalSet'] : ['bestOf', 'pointsToWin', 'winBy', 'cap'];
+  const allowed = GAMES.includes(ruleSet) ? ['bestOf', 'deuce', 'finalSet'] : ['bestOf', 'pointsToWin', 'winBy', 'cap', 'finalSetPoints'];
   for (const key of Object.keys(rules)) if (!allowed.includes(key)) return 'rules_unknown_key';
   if (rules.bestOf !== undefined && ![1, 3, 5].includes(rules.bestOf)) return 'rules_bad_bestOf';
   if (GAMES.includes(ruleSet)) {
@@ -256,6 +270,7 @@ function validateRules(ruleSet, rules) {
     if (rules.finalSet !== undefined && !['advantage', 'tiebreak', 'super_tiebreak'].includes(rules.finalSet)) return 'rules_bad_finalSet';
   } else {
     if (rules.pointsToWin !== undefined && !isInt(rules.pointsToWin, 5, 30)) return 'rules_bad_pointsToWin';
+    if (rules.finalSetPoints !== undefined && rules.finalSetPoints !== null && !isInt(rules.finalSetPoints, 5, 30)) return 'rules_bad_finalSetPoints';
     if (rules.winBy !== undefined && ![1, 2].includes(rules.winBy)) return 'rules_bad_winBy';
     const full = resolveRules(ruleSet, rules);
     if (full.cap !== null && !isInt(full.cap, full.pointsToWin + 1, 99)) return 'rules_bad_cap';
@@ -312,7 +327,7 @@ function validate(match) {
       }
       cls = classifyGamesSet(pair, kind);
     } else {
-      cls = classifyRallySet(pair, rules);
+      cls = classifyRallySet(pair, rules, won[0] === k - 1 && won[1] === k - 1);
     }
     if (cls === 'illegal') return 'set_illegal';
     const finished = !last || matchWinner !== null;
