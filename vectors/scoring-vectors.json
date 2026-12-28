@@ -1,0 +1,1710 @@
+{
+  "version": 1,
+  "description": "Language-neutral scoring vectors for docs/SPEC.md. Every engine must reproduce each expect after each step. See the \"Fixture format\" section of the spec.",
+  "vectors": [
+    {
+      "name": "tennis: one love game, display 0/15/30/40",
+      "ruleSet": "tennis",
+      "initial": {"sets": [[0, 0]], "points": [0, 0], "display": ["0", "0"], "server": null, "tiebreak": false, "matchWinner": null, "setsWon": [0, 0]},
+      "steps": [
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "display": ["15", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [2, 0], "display": ["30", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [2, 1], "display": ["30", "15"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [3, 1], "display": ["40", "15"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[1, 0]], "points": [0, 0], "display": ["0", "0"]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: deuce and advantage swing, away wins the game",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhaaa",
+          "expect": {"points": [3, 3], "display": ["40", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [4, 3], "display": ["Ad", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [4, 4], "display": ["40", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [4, 5], "display": ["40", "Ad"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [5, 5], "display": ["40", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [5, 6], "display": ["40", "Ad"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[0, 1]], "points": [0, 0], "display": ["0", "0"]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: 40-30 then 40-40 then game, no advantage needed when opponent stays at 30",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhaah",
+          "expect": {"points": [3, 2], "display": ["40", "30"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[1, 0]], "points": [0, 0], "display": ["0", "0"]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: 6-0 set rolls a new set, match not over",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[5, 0]], "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhh",
+          "expect": {"sets": [[5, 0]], "points": [3, 0], "display": ["40", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[6, 0],[0, 0]], "points": [0, 0], "display": ["0", "0"], "setsWon": [1, 0], "matchWinner": null, "tiebreak": false}
+        }
+      ]
+    },
+    {
+      "name": "tennis: 6-4 wins the set, 6-5 does not",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[5, 5]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 5]], "setsWon": [0, 0], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 6]], "tiebreak": true, "points": [0, 0], "display": ["0", "0"]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: 7-5 wins the set",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[5, 5]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 5]], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[7, 5],[0, 0]], "setsWon": [1, 0], "tiebreak": false, "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: tiebreak at 6-6, numeric display, win by two, 7-6 set, undo back into the tiebreak",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 6]], "tiebreak": true, "points": [0, 0], "display": ["0", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "display": ["1", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [2, 0], "display": ["2", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [2, 1], "display": ["2", "1"]}
+        },
+        {
+          "op": "seq",
+          "seq": "ahahahah",
+          "expect": {"points": [6, 5], "display": ["6", "5"], "sets": [[6, 6]], "tiebreak": true}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [6, 6], "display": ["6", "6"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [7, 6], "display": ["7", "6"], "sets": [[6, 6]], "tiebreak": true, "matchWinner": null}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [7, 7], "display": ["7", "7"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [8, 7], "display": ["8", "7"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[7, 6],[0, 0]], "points": [0, 0], "display": ["0", "0"], "tiebreak": false, "setsWon": [1, 0]}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[6, 6]], "points": [8, 7], "display": ["8", "7"], "tiebreak": true, "setsWon": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: tiebreak won 7-0 for away makes the set 6-7",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 6]], "tiebreak": true}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaa",
+          "expect": {"points": [0, 6], "display": ["0", "6"], "sets": [[6, 6]]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 7],[0, 0]], "points": [0, 0], "tiebreak": false, "setsWon": [0, 1]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: best of 3 in straight sets ends the match, no new set, further points rejected, undo reopens it",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 0]], "setsWon": [1, 0], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[5, 0]], "points": [3, 0], "display": ["40", "0"], "matchWinner": null}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[6, 0],[6, 0]], "points": [0, 0], "display": ["0", "0"], "matchWinner": "home", "setsWon": [2, 0], "tiebreak": false}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"rejected": "match_over", "sets": [[6, 0],[6, 0]], "matchWinner": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"rejected": "match_over", "sets": [[6, 0],[6, 0]], "matchWinner": "home"}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[6, 0],[5, 0]], "points": [3, 0], "display": ["40", "0"], "matchWinner": null, "setsWon": [1, 0]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 0],[5, 0]], "points": [3, 1], "display": ["40", "15"]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: best of 3 won 2-1, sets listed in play order",
+      "ruleSet": "tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 0]], "setsWon": [1, 1], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[6, 0]], "setsWon": [2, 1], "matchWinner": "home", "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: best of 5 needs three sets",
+      "ruleSet": "tennis",
+      "rules": {"bestOf": 5},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[6, 0],[0, 0]], "setsWon": [2, 0], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[6, 0],[6, 0]], "setsWon": [3, 0], "matchWinner": "home"}
+        }
+      ]
+    },
+    {
+      "name": "tennis: best of 1 is a single set",
+      "ruleSet": "tennis",
+      "rules": {"bestOf": 1},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[0, 6]], "setsWon": [0, 1], "matchWinner": "away", "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: decider with finalSet tiebreak plays a normal tiebreak at 6-6",
+      "ruleSet": "tennis",
+      "rules": {"finalSet": "tiebreak"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 0]], "setsWon": [1, 1], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[5, 5]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[6, 5]], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[6, 6]], "tiebreak": true, "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[7, 6]], "matchWinner": "home", "setsWon": [2, 1], "tiebreak": false}
+        }
+      ]
+    },
+    {
+      "name": "tennis: decider with finalSet advantage has no tiebreak, plays on to a two-game lead",
+      "ruleSet": "tennis",
+      "rules": {"finalSet": "advantage"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 0]], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[5, 5]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[6, 5]], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[6, 6]], "tiebreak": false, "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[7, 6]], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[7, 7]], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[7, 8]], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[7, 9]], "matchWinner": "away", "setsWon": [1, 2]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: finalSet advantage only changes the decider, an earlier 6-6 still gets a tiebreak",
+      "ruleSet": "tennis",
+      "rules": {"finalSet": "advantage"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 6]], "tiebreak": true}
+        }
+      ]
+    },
+    {
+      "name": "tennis: finalSet super_tiebreak, decider is a match tiebreak to 10 that starts at 0-0",
+      "ruleSet": "tennis",
+      "rules": {"finalSet": "super_tiebreak"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 0]], "setsWon": [1, 1], "tiebreak": true, "points": [0, 0], "display": ["0", "0"]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 6],[9, 0]], "points": [9, 0], "display": ["9", "0"], "matchWinner": null}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[6, 0],[0, 6],[10, 0]], "points": [0, 0], "display": ["0", "0"], "matchWinner": "home", "tiebreak": false, "setsWon": [2, 1]}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[6, 0],[0, 6],[9, 0]], "points": [9, 0], "matchWinner": null, "tiebreak": true}
+        }
+      ]
+    },
+    {
+      "name": "tennis: super tiebreak is win by two",
+      "ruleSet": "tennis",
+      "rules": {"finalSet": "super_tiebreak"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"tiebreak": true}
+        },
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahaha",
+          "expect": {"sets": [[6, 0],[0, 6],[9, 9]], "points": [9, 9]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[6, 0],[0, 6],[10, 9]], "points": [10, 9], "matchWinner": null}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 0],[0, 6],[10, 10]], "points": [10, 10]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 0],[0, 6],[10, 11]], "points": [10, 11]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 0],[0, 6],[10, 12]], "matchWinner": "away", "setsWon": [1, 2], "points": [0, 0], "tiebreak": false}
+        }
+      ]
+    },
+    {
+      "name": "tennis: super tiebreak as the only set (bestOf 1) is live from the start",
+      "ruleSet": "tennis",
+      "rules": {"bestOf": 1, "finalSet": "super_tiebreak"},
+      "initial": {"sets": [[0, 0]], "points": [0, 0], "tiebreak": true, "display": ["0", "0"], "matchWinner": null},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhh",
+          "expect": {"sets": [[10, 0]], "matchWinner": "home", "setsWon": [1, 0], "tiebreak": false, "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "tennis: server swaps every game, tiebreak rotation 1-2-2-2, next set starts with the other side",
+      "ruleSet": "tennis",
+      "initialServer": "home",
+      "initial": {"server": "home"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[1, 0]], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[1, 1]], "server": "home"}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaa",
+          "expect": {"sets": [[6, 6]], "server": "home", "tiebreak": true}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 1], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 2], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 3], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 4], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 5], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 6], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[6, 7],[0, 0]], "points": [0, 0], "server": "away", "tiebreak": false}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[6, 6]], "points": [1, 6], "server": "home", "tiebreak": true}
+        }
+      ]
+    },
+    {
+      "name": "tennis: undo restores score and server across a game, a set and a no-op undo",
+      "ruleSet": "tennis",
+      "initialServer": "away",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhh",
+          "expect": {"points": [3, 0], "server": "away"}
+        },
+        {
+          "op": "undo",
+          "expect": {"points": [2, 0], "display": ["30", "0"]}
+        },
+        {
+          "op": "undo",
+          "expect": {"points": [1, 0]}
+        },
+        {
+          "op": "undo",
+          "expect": {"points": [0, 0], "display": ["0", "0"]}
+        },
+        {
+          "op": "undo",
+          "expect": {"rejected": "nothing_to_undo", "points": [0, 0], "sets": [[0, 0]], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[1, 0]], "points": [0, 0], "server": "home"}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[0, 0]], "points": [3, 0], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[6, 0],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[5, 0]], "points": [3, 0], "setsWon": [0, 0]}
+        },
+        {
+          "op": "undo",
+          "times": 1,
+          "expect": {"sets": [[5, 0]], "points": [2, 0]}
+        },
+        {
+          "op": "undo",
+          "times": 2,
+          "expect": {"sets": [[5, 0]], "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "padel: golden point, the point at 40-40 decides the game",
+      "ruleSet": "padel",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhaaa",
+          "expect": {"points": [3, 3], "display": ["40", "40"], "sets": [[0, 0]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[1, 0]], "points": [0, 0], "display": ["0", "0"]}
+        },
+        {
+          "op": "seq",
+          "seq": "aaahhh",
+          "expect": {"points": [3, 3], "display": ["40", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[1, 1]], "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "padel: golden point never reaches advantage, 4-0 and 4-3 both win",
+      "ruleSet": "padel",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[1, 0]], "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "aaah",
+          "expect": {"sets": [[1, 0]], "points": [1, 3], "display": ["15", "40"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[1, 1]], "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "padel: 6-4 set, then deciding tiebreak option behaves like tennis",
+      "ruleSet": "padel",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhh",
+          "expect": {"sets": [[6, 5]], "tiebreak": false}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaa",
+          "expect": {"sets": [[6, 6]], "tiebreak": true, "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhh",
+          "expect": {"sets": [[7, 6],[0, 0]], "tiebreak": false, "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "padel: 6-4 completes a set",
+      "ruleSet": "padel",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhaaaahhhhaaaahhhhaaaahhhhaaaahhhh",
+          "expect": {"sets": [[5, 4]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhh",
+          "expect": {"sets": [[6, 4],[0, 0]], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "padel: super tiebreak decider with golden point",
+      "ruleSet": "padel",
+      "rules": {"finalSet": "super_tiebreak"},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhhhhaaaaaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 0]], "tiebreak": true}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaa",
+          "expect": {"sets": [[6, 0],[0, 6],[0, 10]], "matchWinner": "away", "setsWon": [1, 2]}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: game to 11, display is the raw rally count and sets mirror the points",
+      "ruleSet": "table_tennis",
+      "initial": {"sets": [[0, 0]], "points": [0, 0], "display": ["0", "0"], "tiebreak": false, "matchWinner": null},
+      "steps": [
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[1, 0]], "points": [1, 0], "display": ["1", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[1, 1]], "points": [1, 1]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhh",
+          "expect": {"sets": [[10, 1]], "points": [10, 1], "display": ["10", "1"], "setsWon": [0, 0]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[11, 1],[0, 0]], "points": [0, 0], "display": ["0", "0"], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: 10-10 needs two clear points, 11-10 and 11-11 go on",
+      "ruleSet": "table_tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahaha",
+          "expect": {"sets": [[10, 10]], "points": [10, 10]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[11, 10]], "points": [11, 10], "setsWon": [0, 0]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[11, 11]], "points": [11, 11]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[11, 12]], "points": [11, 12]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[11, 13],[0, 0]], "points": [0, 0], "setsWon": [0, 1]}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: 12-10 and 11-9 end a game",
+      "ruleSet": "table_tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahh",
+          "expect": {"sets": [[11, 9],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "ahahahahahahahahahah",
+          "expect": {"sets": [[11, 9],[10, 10]], "points": [10, 10]}
+        },
+        {
+          "op": "seq",
+          "seq": "hh",
+          "expect": {"sets": [[11, 9],[12, 10],[0, 0]], "setsWon": [2, 0]}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: best of 5, three games, no new set after the winning game, undo and reject",
+      "ruleSet": "table_tennis",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 0]], "setsWon": [2, 0], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaa",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 11],[0, 0]], "setsWon": [2, 1], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaa",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 11],[0, 11],[0, 0]], "setsWon": [2, 2], "matchWinner": null, "points": [0, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhh",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 11],[0, 11],[10, 0]], "points": [10, 0]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 11],[0, 11],[11, 0]], "points": [11, 0], "matchWinner": "home", "setsWon": [3, 2]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"rejected": "match_over", "sets": [[11, 0],[11, 0],[0, 11],[0, 11],[11, 0]], "matchWinner": "home", "points": [11, 0]}
+        },
+        {
+          "op": "undo",
+          "expect": {"sets": [[11, 0],[11, 0],[0, 11],[0, 11],[10, 0]], "points": [10, 0], "matchWinner": null, "setsWon": [2, 2]}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: serve changes every two points, every point from 10-10, next game starts with the other side",
+      "ruleSet": "table_tennis",
+      "initialServer": "home",
+      "steps": [
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [2, 0], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [3, 0], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [4, 0], "server": "home"}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaa",
+          "expect": {"points": [4, 6], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhaaaa",
+          "expect": {"points": [10, 10], "sets": [[10, 10]], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [11, 10], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [11, 11], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [12, 11], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[13, 11],[0, 0]], "points": [0, 0], "server": "away", "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "h",
+          "expect": {"points": [1, 0], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "h",
+          "expect": {"points": [2, 0], "server": "home"}
+        },
+        {
+          "op": "undo",
+          "expect": {"points": [1, 0], "server": "away"}
+        }
+      ]
+    },
+    {
+      "name": "table tennis: override to 21 points best of 3",
+      "ruleSet": "table_tennis",
+      "rules": {"bestOf": 3, "pointsToWin": 21},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[20, 0]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[21, 0],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[21, 0],[21, 0]], "matchWinner": "home", "points": [21, 0]}
+        }
+      ]
+    },
+    {
+      "name": "badminton: rally to 21, best of 3, match ends after two games",
+      "ruleSet": "badminton",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[20, 0]], "points": [20, 0], "display": ["20", "0"]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[21, 0],[0, 0]], "points": [0, 0], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[21, 0],[0, 21],[0, 0]], "setsWon": [1, 1], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhhhhhhhhhhh",
+          "expect": {"sets": [[21, 0],[0, 21],[20, 0]], "points": [20, 0]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[21, 0],[0, 21],[21, 0]], "points": [21, 0], "matchWinner": "home", "setsWon": [2, 1]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"rejected": "match_over", "matchWinner": "home"}
+        }
+      ]
+    },
+    {
+      "name": "badminton: 20-20 is win by two, 22-20 ends the game",
+      "ruleSet": "badminton",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahahahahahahahahahahaha",
+          "expect": {"sets": [[20, 20]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[21, 20]], "points": [21, 20], "setsWon": [0, 0]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[22, 20],[0, 0]], "points": [0, 0], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "badminton: 29-29 is capped, the next rally wins at 30 (30-29)",
+      "ruleSet": "badminton",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahahahahahahahahahahahahahahahahahahaha",
+          "expect": {"sets": [[28, 28]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[29, 28]], "points": [29, 28]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[29, 29]], "points": [29, 29], "setsWon": [0, 0]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[30, 29],[0, 0]], "points": [0, 0], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "badminton: cap reached by the other side, 29-30",
+      "ruleSet": "badminton",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahahahahahahahahahahahahahahahahahahahaha",
+          "expect": {"sets": [[29, 29]]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[29, 30],[0, 0]], "setsWon": [0, 1], "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "badminton: 30-28 is reachable through 29-28 and ends the game before the cap matters",
+      "ruleSet": "badminton",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahahahahahahahahahahahahahahahahahahaha",
+          "expect": {"sets": [[28, 28]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[29, 28]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[30, 28],[0, 0]], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "badminton: rally winner serves, also the first rally of the next game",
+      "ruleSet": "badminton",
+      "initialServer": "home",
+      "steps": [
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 1], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 2], "server": "away"}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [2, 2], "server": "home"}
+        },
+        {
+          "op": "undo",
+          "expect": {"points": [1, 2], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaaaaaaaaaa",
+          "expect": {"sets": [[1, 21],[0, 0]], "server": "away", "setsWon": [0, 1]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[1, 21],[1, 0]], "server": "home"}
+        }
+      ]
+    },
+    {
+      "name": "badminton: cap override null removes the cap",
+      "ruleSet": "badminton",
+      "rules": {"cap": null},
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahahahahahahahahahahahahahahahahahahahahaha",
+          "expect": {"sets": [[29, 29]]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[30, 29]], "setsWon": [0, 0]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[30, 30]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hh",
+          "expect": {"sets": [[32, 30],[0, 0]], "setsWon": [1, 0]}
+        }
+      ]
+    },
+    {
+      "name": "squash: PAR to 11, best of 5, win by two without a cap",
+      "ruleSet": "squash",
+      "steps": [
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhh",
+          "expect": {"sets": [[11, 0],[0, 0]], "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahaha",
+          "expect": {"sets": [[11, 0],[10, 10]], "points": [10, 10]}
+        },
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"sets": [[11, 0],[11, 10]]}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"sets": [[11, 0],[11, 11]]}
+        },
+        {
+          "op": "seq",
+          "seq": "hahahahahahahahahaha",
+          "expect": {"sets": [[11, 0],[21, 21]]}
+        },
+        {
+          "op": "seq",
+          "seq": "aa",
+          "expect": {"sets": [[11, 0],[21, 23],[0, 0]], "setsWon": [1, 1], "matchWinner": null, "points": [0, 0]}
+        }
+      ]
+    },
+    {
+      "name": "squash: best of 5 won 3-1, rally winner serves",
+      "ruleSet": "squash",
+      "initialServer": "away",
+      "steps": [
+        {
+          "op": "point",
+          "for": "home",
+          "expect": {"points": [1, 0], "server": "home"}
+        },
+        {
+          "op": "point",
+          "for": "away",
+          "expect": {"points": [1, 1], "server": "away"}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhh",
+          "expect": {"sets": [[11, 1],[0, 0]], "server": "home", "setsWon": [1, 0]}
+        },
+        {
+          "op": "seq",
+          "seq": "aaaaaaaaaaa",
+          "expect": {"sets": [[11, 1],[0, 11],[0, 0]], "server": "away", "setsWon": [1, 1]}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhh",
+          "expect": {"sets": [[11, 1],[0, 11],[11, 0],[0, 0]], "setsWon": [2, 1], "matchWinner": null}
+        },
+        {
+          "op": "seq",
+          "seq": "hhhhhhhhhhh",
+          "expect": {"sets": [[11, 1],[0, 11],[11, 0],[11, 0]], "matchWinner": "home", "setsWon": [3, 1], "points": [11, 0]}
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "name": "legacy volleyball sets, no extension fields",
+      "match": {"sportType": "sets", "sets": [[25, 20],[18, 25],[3, 1]]},
+      "valid": true
+    },
+    {
+      "name": "legacy tennis grid sent by an old client (no ruleSet)",
+      "match": {"sportType": "sets", "sets": [[6, 4],[7, 6],[2, 1]]},
+      "valid": true
+    },
+    {
+      "name": "simple match without sets",
+      "match": {"sportType": "simple"},
+      "valid": true
+    },
+    {
+      "name": "tennis fresh",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "points": [0, 0], "server": null, "tiebreak": false, "matchWinner": null},
+      "valid": true
+    },
+    {
+      "name": "tennis fresh, extension fields omitted",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]]},
+      "valid": true
+    },
+    {
+      "name": "tennis mid game with explicit rules",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"bestOf": 3, "deuce": "advantage", "finalSet": "tiebreak"},
+        "sets": [[6, 4],[3, 2]],
+        "points": [2, 3],
+        "server": "home"
+      },
+      "valid": true
+    },
+    {
+      "name": "tennis deuce zone points",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "points": [5, 4]},
+      "valid": true
+    },
+    {
+      "name": "tennis tiebreak live",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 6]], "points": [8, 7], "tiebreak": true},
+      "valid": true
+    },
+    {
+      "name": "tennis 6-5 live without tiebreak",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 5]], "points": [0, 0]},
+      "valid": true
+    },
+    {
+      "name": "tennis finished 2-0",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 4],[7, 6]], "matchWinner": "home", "points": [0, 0]},
+      "valid": true
+    },
+    {
+      "name": "tennis finished 2-1 with 7-5 set",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[7, 5],[4, 6],[6, 0]], "matchWinner": "home"},
+      "valid": true
+    },
+    {
+      "name": "tennis super tiebreak live",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "super_tiebreak"},
+        "sets": [[6, 0],[0, 6],[9, 9]],
+        "points": [9, 9],
+        "tiebreak": true
+      },
+      "valid": true
+    },
+    {
+      "name": "tennis super tiebreak finished 10-12",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "super_tiebreak"},
+        "sets": [[6, 0],[0, 6],[10, 12]],
+        "matchWinner": "away"
+      },
+      "valid": true
+    },
+    {
+      "name": "tennis advantage decider 9-7",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "advantage"},
+        "sets": [[6, 0],[0, 6],[9, 7]],
+        "matchWinner": "home"
+      },
+      "valid": true
+    },
+    {
+      "name": "tennis advantage decider live 8-8 without tiebreak",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "advantage"},
+        "sets": [[6, 0],[0, 6],[8, 8]]
+      },
+      "valid": true
+    },
+    {
+      "name": "padel golden point live 40-40",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "padel",
+        "rules": {"deuce": "golden_point"},
+        "sets": [[2, 2]],
+        "points": [3, 3]
+      },
+      "valid": true
+    },
+    {
+      "name": "table tennis live deuce game",
+      "match": {"sportType": "sets", "ruleSet": "table_tennis", "sets": [[11, 5],[11, 10]], "points": [11, 10]},
+      "valid": true
+    },
+    {
+      "name": "table tennis finished 3-0",
+      "match": {"sportType": "sets", "ruleSet": "table_tennis", "sets": [[11, 5],[12, 10],[11, 0]], "matchWinner": "home", "points": [11, 0]},
+      "valid": true
+    },
+    {
+      "name": "badminton 30-29 finished game then live",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[30, 29],[3, 2]], "points": [3, 2]},
+      "valid": true
+    },
+    {
+      "name": "badminton 29-29 live",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[29, 29]], "points": [29, 29]},
+      "valid": true
+    },
+    {
+      "name": "squash 5 games",
+      "match": {"sportType": "sets", "ruleSet": "squash", "sets": [[11, 3],[3, 11],[11, 9],[9, 11],[0, 0]], "points": [0, 0]},
+      "valid": true
+    },
+    {
+      "name": "unknown ruleSet",
+      "match": {"sportType": "sets", "ruleSet": "golf", "sets": [[0, 0]]},
+      "valid": false,
+      "reason": "ruleSet_unknown"
+    },
+    {
+      "name": "ruleSet on a simple match",
+      "match": {"sportType": "simple", "ruleSet": "tennis"},
+      "valid": false,
+      "reason": "ruleSet_needs_sets_sportType"
+    },
+    {
+      "name": "sets not an array",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": "6-4"},
+      "valid": false,
+      "reason": "sets_bad_length"
+    },
+    {
+      "name": "empty sets",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": []},
+      "valid": false,
+      "reason": "sets_bad_length"
+    },
+    {
+      "name": "21 sets",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "sets": [[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0],[0, 0]]
+      },
+      "valid": false,
+      "reason": "sets_bad_length"
+    },
+    {
+      "name": "entry with three numbers",
+      "match": {"sportType": "sets", "sets": [[1, 2, 3]]},
+      "valid": false,
+      "reason": "sets_bad_entry"
+    },
+    {
+      "name": "negative games",
+      "match": {"sportType": "sets", "sets": [[-1, 2]]},
+      "valid": false,
+      "reason": "sets_bad_entry"
+    },
+    {
+      "name": "fractional games",
+      "match": {"sportType": "sets", "sets": [[1.5, 2]]},
+      "valid": false,
+      "reason": "sets_bad_entry"
+    },
+    {
+      "name": "value above 999 on a legacy match",
+      "match": {"sportType": "sets", "sets": [[1000, 2]]},
+      "valid": false,
+      "reason": "sets_bad_entry"
+    },
+    {
+      "name": "points on a match without ruleSet",
+      "match": {"sportType": "sets", "sets": [[0, 0]], "points": [1, 0]},
+      "valid": false,
+      "reason": "extension_without_ruleSet"
+    },
+    {
+      "name": "matchWinner on a match without ruleSet",
+      "match": {"sportType": "sets", "sets": [[0, 0]], "matchWinner": "home"},
+      "valid": false,
+      "reason": "extension_without_ruleSet"
+    },
+    {
+      "name": "more sets than bestOf",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[0, 6],[6, 0],[0, 0]]},
+      "valid": false,
+      "reason": "sets_exceed_bestOf"
+    },
+    {
+      "name": "tennis 8-6 is not a score",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[8, 6]]},
+      "valid": false,
+      "reason": "set_illegal"
+    },
+    {
+      "name": "tennis 7-4 is not a score",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[7, 4],[0, 0]]},
+      "valid": false,
+      "reason": "set_illegal"
+    },
+    {
+      "name": "tennis 7-7 is not a score",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[7, 7]]},
+      "valid": false,
+      "reason": "set_illegal"
+    },
+    {
+      "name": "tennis finished set not rolled (6-4 as the live set)",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 4]]},
+      "valid": false,
+      "reason": "set_finished_not_rolled"
+    },
+    {
+      "name": "tennis non-final set unfinished (5-4 then a new set)",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[5, 4],[0, 0]]},
+      "valid": false,
+      "reason": "set_not_finished"
+    },
+    {
+      "name": "two sets won but no matchWinner",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[6, 0]]},
+      "valid": false,
+      "reason": "set_finished_not_rolled"
+    },
+    {
+      "name": "matchWinner but the last set is unfinished",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[3, 2]], "matchWinner": "home"},
+      "valid": false,
+      "reason": "set_not_finished"
+    },
+    {
+      "name": "matchWinner names the wrong side",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[6, 0]], "matchWinner": "away"},
+      "valid": false,
+      "reason": "matchWinner_inconsistent"
+    },
+    {
+      "name": "matchWinner before bestOf is reached",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[0, 6]], "matchWinner": "home"},
+      "valid": false,
+      "reason": "matchWinner_inconsistent"
+    },
+    {
+      "name": "matchWinner not home/away",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[6, 0]], "matchWinner": "draw"},
+      "valid": false,
+      "reason": "matchWinner_bad"
+    },
+    {
+      "name": "server not home/away",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "server": "both"},
+      "valid": false,
+      "reason": "server_bad"
+    },
+    {
+      "name": "tiebreak flag without 6-6",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[3, 2]], "tiebreak": true},
+      "valid": false,
+      "reason": "tiebreak_inconsistent"
+    },
+    {
+      "name": "6-6 without tiebreak flag",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 6]], "tiebreak": false},
+      "valid": false,
+      "reason": "tiebreak_inconsistent"
+    },
+    {
+      "name": "tiebreak flag not boolean",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 6]], "tiebreak": 1},
+      "valid": false,
+      "reason": "tiebreak_bad"
+    },
+    {
+      "name": "points not a pair",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "points": [1]},
+      "valid": false,
+      "reason": "points_bad"
+    },
+    {
+      "name": "points above 99",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "points": [100, 0]},
+      "valid": false,
+      "reason": "points_bad"
+    },
+    {
+      "name": "tennis game already won (4-0) but not rolled",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[0, 0]], "points": [4, 0]},
+      "valid": false,
+      "reason": "points_illegal"
+    },
+    {
+      "name": "golden point game never exceeds 3 points",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "padel",
+        "rules": {"deuce": "golden_point"},
+        "sets": [[0, 0]],
+        "points": [4, 3]
+      },
+      "valid": false,
+      "reason": "points_illegal"
+    },
+    {
+      "name": "tiebreak already won (7-0) but not rolled",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 6]], "points": [7, 0], "tiebreak": true},
+      "valid": false,
+      "reason": "points_finished_not_rolled"
+    },
+    {
+      "name": "super tiebreak points differ from the set entry",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "super_tiebreak"},
+        "sets": [[6, 0],[0, 6],[5, 5]],
+        "points": [4, 5],
+        "tiebreak": true
+      },
+      "valid": false,
+      "reason": "points_mismatch"
+    },
+    {
+      "name": "super tiebreak 10-9 reported complete",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "super_tiebreak"},
+        "sets": [[6, 0],[0, 6],[10, 9]],
+        "matchWinner": "home"
+      },
+      "valid": false,
+      "reason": "set_not_finished"
+    },
+    {
+      "name": "after a finished match points must be 0-0",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "sets": [[6, 0],[6, 0]], "matchWinner": "home", "points": [3, 0]},
+      "valid": false,
+      "reason": "points_after_match"
+    },
+    {
+      "name": "rules not an object",
+      "match": {"sportType": "sets", "ruleSet": "tennis", "rules": 3, "sets": [[0, 0]]},
+      "valid": false,
+      "reason": "rules_not_object"
+    },
+    {
+      "name": "rules unknown key",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"bestOf": 3, "foo": 1},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_unknown_key"
+    },
+    {
+      "name": "tennis rules carry a rally key",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"pointsToWin": 11},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_unknown_key"
+    },
+    {
+      "name": "bestOf 4",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"bestOf": 4},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_bestOf"
+    },
+    {
+      "name": "deuce value unknown",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"deuce": "sudden"},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_deuce"
+    },
+    {
+      "name": "finalSet value unknown",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "tennis",
+        "rules": {"finalSet": "none"},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_finalSet"
+    },
+    {
+      "name": "badminton rules carry a tennis key",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "badminton",
+        "rules": {"deuce": "advantage"},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_unknown_key"
+    },
+    {
+      "name": "pointsToWin 4",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "badminton",
+        "rules": {"pointsToWin": 4},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_pointsToWin"
+    },
+    {
+      "name": "winBy 3",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "badminton",
+        "rules": {"winBy": 3},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_winBy"
+    },
+    {
+      "name": "cap not above pointsToWin",
+      "match": {
+        "sportType": "sets",
+        "ruleSet": "badminton",
+        "rules": {"cap": 21},
+        "sets": [[0, 0]]
+      },
+      "valid": false,
+      "reason": "rules_bad_cap"
+    },
+    {
+      "name": "badminton 22-19 is not a score",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[22, 19],[0, 0]]},
+      "valid": false,
+      "reason": "set_illegal"
+    },
+    {
+      "name": "badminton 31-29 is not a score",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[31, 29],[0, 0]]},
+      "valid": false,
+      "reason": "set_illegal"
+    },
+    {
+      "name": "badminton 21-20 reported as finished",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[21, 20],[0, 0]]},
+      "valid": false,
+      "reason": "set_not_finished"
+    },
+    {
+      "name": "badminton finished game not rolled",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[21, 5]], "points": [21, 5]},
+      "valid": false,
+      "reason": "set_finished_not_rolled"
+    },
+    {
+      "name": "badminton points differ from the live set",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[10, 4]], "points": [10, 5]},
+      "valid": false,
+      "reason": "points_mismatch"
+    },
+    {
+      "name": "badminton four games in a best of 3",
+      "match": {"sportType": "sets", "ruleSet": "badminton", "sets": [[21, 5],[5, 21],[21, 5],[0, 0]]},
+      "valid": false,
+      "reason": "sets_exceed_bestOf"
+    }
+  ]
+}

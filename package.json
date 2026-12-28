@@ -1,0 +1,14 @@
+{
+  "name": "sport-scoring",
+  "version": "1.0.0",
+  "description": "Point-by-point scoring rules for tennis, padel, table tennis, badminton and squash, with test vectors for engines in any language",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": { ".": { "types": "./src/index.d.ts", "default": "./src/index.js" }, "./vectors": "./vectors/scoring-vectors.json" },
+  "files": ["src", "vectors", "docs"],
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/toomingsolutions/sport-scoring.git" },
+  "scripts": { "test": "node --test test/*.test.js" }
+}
